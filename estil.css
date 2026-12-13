@@ -213,8 +213,8 @@ p {
   }
 }
 
-.menu_toggle,
-.menu_button {
+/*amaga qulasevol checkbox que no sigui el de l'animació del hero*/
+input:not(#anim_toggle) {
   display: none;
 }
 
@@ -608,13 +608,25 @@ footer {
 }
 
 /*Pagina Concerts*/
-.concerts {
+.cartas {
   max-width: 1100px;
   margin: 0 auto;
   padding: 40px 20px 80px;
 }
 
-.concerts input[type="radio"] {
+.disc {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.5s, box-shadow .5s ease;
+}
+
+.disc:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px 10px var(--roig);
+}
+
+.cartas input[type="radio"] {
   position: absolute;
   opacity: 0;
 }
@@ -644,7 +656,10 @@ footer {
 
 #f_tots:checked ~ .filtres label[for="f_tots"],
 #f_propers:checked ~ .filtres label[for="f_propers"],
-#f_esgotats:checked ~ .filtres label[for="f_esgotats"] {
+#f_esgotats:checked ~ .filtres label[for="f_esgotats"],
+#f_tot:checked ~ .filtres label[for="f_tot"],
+#f_albums_estudi:checked ~ .filtres label[for="f_albums_estudi"],
+#f_llançaments_addicionals:checked ~ .filtres label[for="f_llançaments_addicionals"] {
   background: var(--roig);
   border-color: var(--roig);
   transform: scale(1.1);
@@ -652,7 +667,10 @@ footer {
 
 #f_tots:focus-visible ~ .filtres label[for="f_tots"],
 #f_propers:focus-visible ~ .filtres label[for="f_propers"],
-#f_esgotats:focus-visible ~ .filtres label[for="f_esgotats"] {
+#f_esgotats:focus-visible ~ .filtres label[for="f_esgotats"],
+#f_tot:focus-visible ~ .filtres label[for="f_tot"],
+#f_albums_estudi:focus-visible ~ .filtres label[for="f_albums_estudi"],
+#f_llançaments_addicionals:focus-visible ~ .filtres label[for="f_llançaments_addicionals"] {
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
@@ -661,10 +679,10 @@ footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
+  gap: 19px;
 }
 
-.concert {
+.carta {
   position: relative;
   overflow: hidden;
   padding: 24px;
@@ -677,20 +695,20 @@ footer {
   max-width: 340px;
 }
 
-.concert time {
+.carta time {
   font-family: var(--font);
   color: var(--gris);
   font-size: 18px;
 }
 
-.concert h3 {
+.carta h3 {
   margin: 8px 0;
   font-family: var(--font-Titulo);
   font-size: 32px;
   color: var(--text);
 }
 
-.concert .estat {
+.carta .estat {
   font-weight: bold;
 }
 
@@ -743,13 +761,24 @@ footer {
   display: none;
 }
 
-#f_esgotats:checked ~ .llista .concert:not(.esgotat) {
+#f_esgotats:checked ~ .llista .carta:not(.esgotat) {
   display: none;
 }
 
-#f_tots:checked ~ .llista .concert { animation: entra1 0.5s ease; }
-#f_propers:checked ~ .llista .concert { animation: entra2 0.5s ease; }
-#f_esgotats:checked ~ .llista .concert { animation: entra3 0.5s ease; }
+#f_albums_estudi:checked ~ .llista .llançament_addicional {
+  display: none;
+}
+
+#f_llançaments_addicionals:checked ~ .llista .album_estudi {
+  display: none;
+}
+
+#f_tots:checked ~ .llista .carta { animation: entra1 0.5s ease; }
+#f_propers:checked ~ .llista .carta { animation: entra2 0.5s ease; }
+#f_esgotats:checked ~ .llista .carta { animation: entra3 0.5s ease; }
+#f_tot:checked ~ .llista .carta { animation: entra1 0.5s ease; }
+#f_albums_estudi:checked ~ .llista .carta { animation: entra2 0.5s ease; }
+#f_llançaments_addicionals:checked ~ .llista .carta { animation: entra3 0.5s ease; }
 
 @keyframes entra1 {
   from { opacity: 0; transform: translateY(30px); }
@@ -761,9 +790,21 @@ footer {
   from { opacity: 0; transform: translateY(30px); }
 }
 
+.ultim_llançament {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.reproductor {
+  display: block;
+  width: 90%;
+  max-width: 500px;
+  border: none;
+}
+
 /*adaptació a móvil*/
 @media (prefers-reduced-motion: reduce) {
-  .concerts .concert { animation: none !important; }
+  .cartas .carta { animation: none !important; }
   .filtres label, .boto { transition: none; }
 }
 
@@ -784,4 +825,3 @@ footer {
 @supports not (animation-timeline: scroll()) {
   .scroll { display: none; }
   .foto1 img { animation: none; }
-}
