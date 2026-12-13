@@ -5,8 +5,8 @@
   --text: #ebece7;
   --roig: #da0a15;
   --gris: #4f5659;
-  --font-Titulo: 'Playfair Display', Georgia, serif;
-  --font-Subtitulo: 'Anton', Impact, sans-serif;
+  --font: 'Playfair Display', Georgia, serif;
+  --font-Titulo: 'Anton', Impact, sans-serif;
 } 
 
 header {
@@ -19,7 +19,7 @@ nav {
   display: flex;
   height: 80px;
   justify-content: center;
-  color: var(--font-Subtitulo);
+  color: var(--font);
   background: var(--fons-nav);
   backdrop-filter: blur(12px);
 }
@@ -37,7 +37,7 @@ nav {
 
 a {
   text-decoration: none;
-  font-family: var(--font-Subtitulo);
+  font-family: var(--font-Titulo);
 }
 
 .nav_links {
@@ -102,9 +102,11 @@ body {
 
 h2 {
   color: var(--text);
+  font-family: var(--font-Titulo);
 }
 
 p {
+  font-family: var(--font);
   color: var(--text)
 }
 
@@ -167,6 +169,7 @@ p {
   align-items: center;
   gap: 40px;
   padding: 120px 20px 200px;
+  overflow-x: clip;
 }
 
 .targeta {
@@ -183,7 +186,7 @@ p {
 
 .targeta h3 {
   margin: 0 0 10px;
-  font-family: var(--font-Subtitulo);
+  font-family: var(--font-Titulo);
   font-size: 32px;
   color: var(--roig);
 }
@@ -203,7 +206,7 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .progres, .foto1 img, .targeta {
+  .foto1 img, .targeta {
     animation: none;
     transform: none;
     opacity: 1;
@@ -394,7 +397,7 @@ footer {
   display: flex;
   height: 150px;
   justify-content: center;
-  color: var(--font-Subtitulo);
+  color: var(--font-Titulo);
   background: var(--fons-nav);
   backdrop-filter: blur(12px);
 }
@@ -457,8 +460,6 @@ footer {
   margin: 0;
   color: var(--gris);
 }
-<<<<<<< Updated upstream
-=======
 
 /*Pagina Historia*/
 .intro {
@@ -606,7 +607,7 @@ footer {
   .pista, .pista img { transition: none; }
 }
 
-/*Pagina cartas*/
+/*Pagina Concerts*/
 .cartas {
   max-width: 1100px;
   margin: 0 auto;
@@ -726,7 +727,7 @@ footer {
   color: var(--roig);
 }
 
-/*cartas esgotats: cinta vermella a la cantonada*/
+/*concerts esgotats: cinta vermella a la cantonada*/
 .esgotat {
   border-color: var(--gris);
 }
@@ -824,5 +825,3 @@ footer {
 @supports not (animation-timeline: scroll()) {
   .scroll { display: none; }
   .foto1 img { animation: none; }
-}
->>>>>>> Stashed changes
