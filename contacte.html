@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
    <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +7,6 @@
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
       <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
       <!-- Link a Font Awesome per a icones -->
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -35,6 +32,99 @@
             </div>
         </nav>
     </header>
+
+    <main id="main_contacte">
+        <section class="intro">
+            <h1>Contacte</h1>
+            <p>Tens una proposta, una pregunta o vols contractar un concert? Escriu-nos o troba'ns per aquí.</p>
+        </section>
+
+        <!-- Dades de contacte -->
+        <section class="dades">
+            <article class="targeta">
+                <h3><i class="fa-solid fa-location-dot fa-fw"></i> Adreça</h3>
+                <p>Carrer de la Música, 12<br>08940 Cornellà de Llobregat<br>Barcelona</p>
+            </article>
+            <article class="targeta">
+                <h3><i class="fa-solid fa-phone fa-fw"></i> Telèfon</h3>
+                <p><a href="tel:+34933000000">+34 933 000 000</a></p>
+            </article>
+            <article class="targeta">
+                <h3><i class="fa-solid fa-envelope fa-fw"></i> Correu</h3>
+                <p><a href="mailto:contacte@estopa.com">contacte@estopa.com</a></p>
+            </article>
+        </section>
+
+        <!-- Mapa de Google Maps -->
+        <section class="mapa">
+            <h2 class="titol">On som</h2>
+            <iframe
+                title="Mapa de la ubicació d'Estopa a Cornellà de Llobregat"
+                src="https://www.google.com/maps?q=Cornell%C3%A0+de+Llobregat,+Barcelona&amp;output=embed"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+
+        <!-- Formulari -->
+        <section class="contacte_form">
+            <h2 class="titol">Escriu-nos</h2>
+            <form id="formulari" class="formulari" action="#" method="post">
+
+                <div class="item_contacte">
+                    <label for="nom">Nom</label>
+                    <input class="camp" type="text" id="nom" name="nom"
+                           placeholder="El teu nom" required minlength="2" maxlength="60"
+                           pattern="[A-Za-zÀ-ÖØ-öø-ÿ·' \-]{2,60}"
+                           title="Només lletres i espais (mínim 2 caràcters).">
+                    <span class="error">Introdueix un nom vàlid (només lletres, mínim 2).</span>
+                </div>
+
+                <!-- s'accepta qualsevol prefix al telèfon, però la seva longitud ha de ser 9-->
+                <div class="item_contacte">
+                    <label for="telefon">Telèfon</label>
+                    <input class="camp" type="tel" id="telefon" name="telefon"
+                           placeholder="123456789" required
+                           pattern="(\+[0-9]{1,3}[ ]?)?[0-9]{9}"
+                           title="9 dígits començant per 6, 7, 8 o 9. Opcionalment amb +34.">
+                    <span class="error">Telèfon no vàlid: 9 dígits (ex.: 612345678 o +34 612345678).</span>
+                </div>
+
+                <div class="item_contacte">
+                    <label for="correu">Correu electrònic</label>
+                    <input class="camp" type="email" id="correu" name="correu"
+                           placeholder="nom@exemple.com" required
+                           pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"
+                           title="Format: nom@exemple.com">
+                    <span class="error">Introdueix un correu vàlid (nom@exemple.com).</span>
+                </div>
+
+                <div class="item_contacte">
+                    <label for="motiu">Motiu de contacte</label>
+                    <select class="camp" id="motiu" name="motiu" required>
+                        <option value="" selected disabled>Selecciona un motiu</option>
+                        <option value="concerts">Contractació de concerts</option>
+                        <option value="premsa">Premsa i entrevistes</option>
+                        <option value="fans">Club de fans</option>
+                        <option value="altres">Altres</option>
+                    </select>
+                    <span class="error">Has de triar un motiu.</span>
+                </div>
+
+                <div class="item_contacte">
+                    <label for="missatge">Missatge</label>
+                    <textarea class="camp" id="missatge" name="missatge" rows="6"
+                              placeholder="Escriu aquí el teu missatge (mínim 10 caràcters)"
+                              required minlength="10" maxlength="500"></textarea>
+                    <span class="error">El missatge ha de tenir entre 10 i 500 caràcters.</span>
+                </div>
+
+                <button type="submit" class="boto">Enviar</button>
+                <p class="confirmacio" id="confirmacio" role="status" hidden>Gràcies! El teu missatge s'ha rebut correctament.</p>
+            </form>
+        </section>
+    </main>
+
     <footer>
         <div class="footer_container">
             <div class="social_media">
@@ -48,5 +138,14 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        // Simulació: no s'envien dades a cap servidor
+        document.getElementById("formulari").addEventListener("submit", function (e) {
+            e.preventDefault();
+            document.getElementById("confirmacio").hidden = false;
+            this.reset();
+        });
+    </script>
    </body>
 </html>
